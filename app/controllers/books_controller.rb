@@ -13,4 +13,14 @@ class BooksController < ApplicationController
     @book.year =  Time.zone.today.year
   end
 
+  def create
+    book_params = params.require(:book).permit(:year, :month, :inout, :category, :amount)
+    @book = Book.new(book_params)
+    if @book.save
+      redirect_to books_path
+    else
+      render :new
+    end
+  end
+
 end
